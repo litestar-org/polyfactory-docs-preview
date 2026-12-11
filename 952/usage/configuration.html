@@ -881,26 +881,27 @@ missing name to <code class="docutils literal notranslate"><span class="pre">get
 <p>For dataclasses that refer to each other, one option is to define them in the same module. Both
 names must be available by the time the factory inspects the model.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-</span><span data-line="2">
-</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
-</span><span data-line="4">
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
 </span><span data-line="5">
-</span><span data-line="6"><span class="nd">@dataclass</span>
-</span><span data-line="7"><span class="k">class</span><span class="w"> </span><span class="nc">Parent</span><span class="p">:</span>
-</span><span data-line="8">    <span class="n">child</span><span class="p">:</span> <span class="s2">&quot;Child&quot;</span>
-</span><span data-line="9">
+</span><span data-line="6">
+</span><span data-line="7"><span class="nd">@dataclass</span>
+</span><span data-line="8"><span class="k">class</span><span class="w"> </span><span class="nc">Parent</span><span class="p">:</span>
+</span><span data-line="9">    <span class="n">child</span><span class="p">:</span> <span class="s2">&quot;Child&quot;</span>
 </span><span data-line="10">
-</span><span data-line="11"><span class="nd">@dataclass</span>
-</span><span data-line="12"><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">:</span>
-</span><span data-line="13">    <span class="n">parent</span><span class="p">:</span> <span class="s2">&quot;Parent | None&quot;</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span data-line="14">
+</span><span data-line="11">
+</span><span data-line="12"><span class="nd">@dataclass</span>
+</span><span data-line="13"><span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">:</span>
+</span><span data-line="14">    <span class="n">parent</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="s2">&quot;Parent&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
 </span><span data-line="15">
-</span><span data-line="16"><span class="k">class</span><span class="w"> </span><span class="nc">ParentFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">Parent</span><span class="p">]):</span>
-</span><span data-line="17">    <span class="n">__model__</span> <span class="o">=</span> <span class="n">Parent</span>
-</span><span data-line="18">
+</span><span data-line="16">
+</span><span data-line="17"><span class="k">class</span><span class="w"> </span><span class="nc">ParentFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">Parent</span><span class="p">]):</span>
+</span><span data-line="18">    <span class="n">__model__</span> <span class="o">=</span> <span class="n">Parent</span>
 </span><span data-line="19">
-</span><span data-line="20"><span class="n">parent</span> <span class="o">=</span> <span class="n">ParentFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-</span><span data-line="21"><span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">child</span><span class="p">,</span> <span class="n">Child</span><span class="p">)</span>
+</span><span data-line="20">
+</span><span data-line="21"><span class="n">parent</span> <span class="o">=</span> <span class="n">ParentFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span data-line="22"><span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">child</span><span class="p">,</span> <span class="n">Child</span><span class="p">)</span>
 </span></pre></div>
 </div>
 </section>
