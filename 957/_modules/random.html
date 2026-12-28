@@ -1284,50 +1284,58 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="1041"><span class="s2">    integer: same as `--integer`</span>
 </span><span data-line="1042"><span class="s2">    float: same as `--float`&quot;&quot;&quot;</span><span class="p">)</span>
 </span><span data-line="1043">    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">arg_list</span><span class="p">)</span>
-</span><span data-line="1044">    <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">parser</span><span class="o">.</span><span class="n">format_help</span><span class="p">()</span>
+</span><span data-line="1044">    <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">parser</span>
 </span><span data-line="1045">
 </span><span data-line="1046">
-</span><span data-line="1047"><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">arg_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="1048">    <span class="n">args</span><span class="p">,</span> <span class="n">help_text</span> <span class="o">=</span> <span class="n">_parse_args</span><span class="p">(</span><span class="n">arg_list</span><span class="p">)</span>
-</span><span data-line="1049">
-</span><span data-line="1050">    <span class="c1"># Explicit arguments</span>
-</span><span data-line="1051">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">choice</span><span class="p">:</span>
-</span><span data-line="1052">        <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">choice</span><span class="p">)</span>
-</span><span data-line="1053">
-</span><span data-line="1054">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">integer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="1055">        <span class="k">return</span> <span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
-</span><span data-line="1056">
-</span><span data-line="1057">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">float</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="1058">        <span class="k">return</span> <span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">float</span><span class="p">)</span>
+</span><span data-line="1047"><span class="k">def</span><span class="w"> </span><span class="nf">_randint_cli</span><span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">n</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+</span><span data-line="1048">    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span data-line="1049">        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;integer must be 1 or greater, got </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span data-line="1050">    <span class="k">return</span> <span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+</span><span data-line="1051">
+</span><span data-line="1052">
+</span><span data-line="1053"><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">arg_list</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="1054">    <span class="n">args</span><span class="p">,</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">_parse_args</span><span class="p">(</span><span class="n">arg_list</span><span class="p">)</span>
+</span><span data-line="1055">
+</span><span data-line="1056">    <span class="c1"># Explicit arguments</span>
+</span><span data-line="1057">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">choice</span><span class="p">:</span>
+</span><span data-line="1058">        <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">choice</span><span class="p">)</span>
 </span><span data-line="1059">
-</span><span data-line="1060">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">test</span><span class="p">:</span>
-</span><span data-line="1061">        <span class="n">_test</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">test</span><span class="p">)</span>
-</span><span data-line="1062">        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
-</span><span data-line="1063">
-</span><span data-line="1064">    <span class="c1"># No explicit argument, select based on input</span>
-</span><span data-line="1065">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-</span><span data-line="1066">        <span class="n">val</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="1067">        <span class="k">try</span><span class="p">:</span>
-</span><span data-line="1068">            <span class="c1"># Is it an integer?</span>
-</span><span data-line="1069">            <span class="n">val</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-</span><span data-line="1070">            <span class="k">return</span> <span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
-</span><span data-line="1071">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span data-line="1072">            <span class="k">try</span><span class="p">:</span>
-</span><span data-line="1073">                <span class="c1"># Is it a float?</span>
-</span><span data-line="1074">                <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
-</span><span data-line="1075">                <span class="k">return</span> <span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
-</span><span data-line="1076">            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span data-line="1077">                <span class="c1"># Split in case of space-separated string: &quot;a b c&quot;</span>
-</span><span data-line="1078">                <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
-</span><span data-line="1079">
-</span><span data-line="1080">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
-</span><span data-line="1081">        <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span>
-</span><span data-line="1082">
-</span><span data-line="1083">    <span class="k">return</span> <span class="n">help_text</span>
-</span><span data-line="1084">
-</span><span data-line="1085">
-</span><span data-line="1086"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
-</span><span data-line="1087">    <span class="nb">print</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</span><span data-line="1060">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">integer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="1061">        <span class="k">return</span> <span class="n">_randint_cli</span><span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">integer</span><span class="p">)</span>
+</span><span data-line="1062">
+</span><span data-line="1063">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">float</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="1064">        <span class="k">return</span> <span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">float</span><span class="p">)</span>
+</span><span data-line="1065">
+</span><span data-line="1066">    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">test</span><span class="p">:</span>
+</span><span data-line="1067">        <span class="n">_test</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">test</span><span class="p">)</span>
+</span><span data-line="1068">        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+</span><span data-line="1069">
+</span><span data-line="1070">    <span class="c1"># No explicit argument, select based on input</span>
+</span><span data-line="1071">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+</span><span data-line="1072">        <span class="n">val</span> <span class="o">=</span> <span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="1073">        <span class="k">try</span><span class="p">:</span>
+</span><span data-line="1074">            <span class="c1"># Is it an integer?</span>
+</span><span data-line="1075">            <span class="n">val</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+</span><span data-line="1076">        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span data-line="1077">            <span class="k">try</span><span class="p">:</span>
+</span><span data-line="1078">                <span class="c1"># Is it a float?</span>
+</span><span data-line="1079">                <span class="n">val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+</span><span data-line="1080">            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span data-line="1081">                <span class="c1"># Split in case of space-separated string: &quot;a b c&quot;</span>
+</span><span data-line="1082">                <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">val</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+</span><span data-line="1083">            <span class="k">else</span><span class="p">:</span>
+</span><span data-line="1084">                <span class="k">return</span> <span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+</span><span data-line="1085">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="1086">            <span class="k">return</span> <span class="n">_randint_cli</span><span class="p">(</span><span class="n">parser</span><span class="p">,</span> <span class="n">val</span><span class="p">)</span>
+</span><span data-line="1087">
+</span><span data-line="1088">    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">:</span>
+</span><span data-line="1089">        <span class="k">return</span> <span class="n">choice</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">)</span>
+</span><span data-line="1090">
+</span><span data-line="1091">    <span class="k">return</span> <span class="n">parser</span><span class="o">.</span><span class="n">format_help</span><span class="p">()</span>
+</span><span data-line="1092">
+</span><span data-line="1093">
+</span><span data-line="1094"><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">&#39;__main__&#39;</span><span class="p">:</span>
+</span><span data-line="1095">    <span class="nb">print</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </span></pre></div>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
