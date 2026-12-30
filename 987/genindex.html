@@ -352,8 +352,6 @@ data-aria-dark="Switch to auto color mode">
 </li>
         <li><a href="reference/factories/beanie_odm_factory.html#polyfactory.factories.beanie_odm_factory.BeanieDocumentFactory.get_field_value.params.build_context">(polyfactory.factories.beanie_odm_factory.BeanieDocumentFactory.get_field_value parameter)</a>
 </li>
-        <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.build_context">(polyfactory.providers.ProviderInfo attribute)</a>
-</li>
         <li><a href="reference/value_generators/complex_types.html#polyfactory.value_generators.complex_types.handle_collection_type.params.build_context">(polyfactory.value_generators.complex_types.handle_collection_type parameter)</a>
 </li>
         <li><a href="reference/value_generators/constrained_collections.html#polyfactory.value_generators.constrained_collections.handle_constrained_collection.params.build_context">(polyfactory.value_generators.constrained_collections.handle_constrained_collection parameter)</a>
@@ -399,17 +397,19 @@ data-aria-dark="Switch to auto color mode">
         <li><a href="reference/factories/pydantic_factory.html#polyfactory.factories.pydantic_factory.ModelFactory.coverage">(polyfactory.factories.pydantic_factory.ModelFactory class method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/factories/base.html#polyfactory.factories.base.BaseFactory.create_async">create_async() (polyfactory.factories.base.BaseFactory class method)</a>
 
       <ul>
         <li><a href="reference/factories/sqlalchemy_factory.html#polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory.create_async">(polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory class method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/factories/base.html#polyfactory.factories.base.BaseFactory.create_batch_async">create_batch_async() (polyfactory.factories.base.BaseFactory class method)</a>
 </li>
       <li><a href="reference/factories/base.html#polyfactory.factories.base.BaseFactory.create_batch_sync">create_batch_sync() (polyfactory.factories.base.BaseFactory class method)</a>
+</li>
+      <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.create_default">create_default() (polyfactory.providers.ProviderInfo method)</a>
 </li>
       <li><a href="reference/factories/base.html#polyfactory.factories.base.BaseFactory.create_factory">create_factory() (polyfactory.factories.base.BaseFactory class method)</a>
 </li>
@@ -431,6 +431,8 @@ data-aria-dark="Switch to auto color mode">
         <li><a href="reference/factories/sqlalchemy_factory.html#polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory.create_sync">(polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory class method)</a>
 </li>
       </ul></li>
+      <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.create_value">create_value() (polyfactory.providers.ProviderInfo method)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -493,11 +495,9 @@ data-aria-dark="Switch to auto color mode">
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.factory">factory (polyfactory.providers.ProviderInfo attribute)</a>
+      <li><a href="reference/pytest_plugin.html#polyfactory.pytest_plugin.register_fixture.params.factory">factory (polyfactory.pytest_plugin.register_fixture parameter)</a>
 
       <ul>
-        <li><a href="reference/pytest_plugin.html#polyfactory.pytest_plugin.register_fixture.params.factory">(polyfactory.pytest_plugin.register_fixture parameter)</a>
-</li>
         <li><a href="reference/value_generators/complex_types.html#polyfactory.value_generators.complex_types.handle_collection_type.params.factory">(polyfactory.value_generators.complex_types.handle_collection_type parameter)</a>
 </li>
         <li><a href="reference/value_generators/complex_types.html#polyfactory.value_generators.complex_types.handle_collection_type_coverage.params.factory">(polyfactory.value_generators.complex_types.handle_collection_type_coverage parameter)</a>
@@ -563,6 +563,8 @@ data-aria-dark="Switch to auto color mode">
         <li><a href="reference/factories/sqlalchemy_factory.html#polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory.should_set_field_value.params.field_meta">(polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory.should_set_field_value parameter)</a>
 </li>
         <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.field_meta">(polyfactory.providers.ProviderInfo attribute)</a>
+</li>
+        <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.create_value.params.field_meta">(polyfactory.providers.ProviderInfo.create_value parameter)</a>
 </li>
         <li><a href="reference/value_generators/complex_types.html#polyfactory.value_generators.complex_types.handle_collection_type.params.field_meta">(polyfactory.value_generators.complex_types.handle_collection_type parameter)</a>
 </li>
@@ -663,8 +665,6 @@ data-aria-dark="Switch to auto color mode">
         <li><a href="reference/factories/msgspec_factory.html#polyfactory.factories.msgspec_factory.MsgspecFactory.get_provider_map">(polyfactory.factories.msgspec_factory.MsgspecFactory class method)</a>
 </li>
         <li><a href="reference/factories/odmantic_odm_factory.html#polyfactory.factories.odmantic_odm_factory.OdmanticModelFactory.get_provider_map">(polyfactory.factories.odmantic_odm_factory.OdmanticModelFactory class method)</a>
-</li>
-        <li><a href="reference/factories/pydantic_factory.html#polyfactory.factories.pydantic_factory.ModelFactory.get_provider_map">(polyfactory.factories.pydantic_factory.ModelFactory class method)</a>
 </li>
         <li><a href="reference/factories/sqlalchemy_factory.html#polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory.get_provider_map">(polyfactory.factories.sqlalchemy_factory.SQLAlchemyFactory class method)</a>
 </li>
@@ -939,6 +939,8 @@ data-aria-dark="Switch to auto color mode">
 
       <ul>
         <li><a href="reference/factories/base.html#polyfactory.factories.base.BaseFactory.create_factory.params.model">(polyfactory.factories.base.BaseFactory.create_factory parameter)</a>
+</li>
+        <li><a href="reference/providers.html#polyfactory.providers.ProviderInfo.model">(polyfactory.providers.ProviderInfo property)</a>
 </li>
       </ul></li>
   </ul></td>

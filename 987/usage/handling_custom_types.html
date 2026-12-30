@@ -359,7 +359,7 @@ string ‘jeronimo’.</p>
 <section id="use-the-field-in-a-provider">
 <h2>Use the Field in a Provider<a class="headerlink" href="#use-the-field-in-a-provider" title="Link to this heading">¶</a></h2>
 <p>A provider takes no arguments, so it doesn’t know which field it creates a value for. Wrap a function in <code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code>
-to receive a <code class="docutils literal notranslate"><span class="pre">ProviderInfo</span></code> with the field, the factory and its <code class="docutils literal notranslate"><span class="pre">random</span></code> and <code class="docutils literal notranslate"><span class="pre">faker</span></code>. It works in the provider map and
+to receive a <code class="docutils literal notranslate"><span class="pre">ProviderInfo</span></code> with the field, its model, and the factory’s <code class="docutils literal notranslate"><span class="pre">random</span></code> and <code class="docutils literal notranslate"><span class="pre">faker</span></code>. It works in the provider map and
 with <code class="docutils literal notranslate"><span class="pre">add_provider</span></code>.</p>
 <div class="literal-block-wrapper docutils container" id="id3">
 <div class="code-block-caption"><span class="caption-text">Choosing a value by the name of the field</span><a class="headerlink" href="#id3" title="Link to this code">¶</a></div>
@@ -385,33 +385,192 @@ with <code class="docutils literal notranslate"><span class="pre">add_provider</
 </span><span data-line="20">        <span class="k">def</span><span class="w"> </span><span class="nf">provide_string</span><span class="p">(</span><span class="n">info</span><span class="p">:</span> <span class="n">ProviderInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 </span><span data-line="21">            <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">&quot;email&quot;</span><span class="p">:</span>
 </span><span data-line="22">                <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">faker</span><span class="o">.</span><span class="n">email</span><span class="p">()</span>
-</span><span data-line="23">            <span class="c1"># keep the default behaviour for every other string</span>
-</span><span data-line="24">            <span class="k">if</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">constraints</span><span class="p">:</span>
-</span><span data-line="25">                <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">factory</span><span class="o">.</span><span class="n">get_constrained_field_value</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="p">)</span>
-</span><span data-line="26">            <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">faker</span><span class="o">.</span><span class="n">pystr</span><span class="p">()</span>
+</span><span data-line="23">            <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">create_default</span><span class="p">()</span>
+</span><span data-line="24">
+</span><span data-line="25">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="nb">str</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_string</span><span class="p">)}</span>
+</span><span data-line="26">
 </span><span data-line="27">
-</span><span data-line="28">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="nb">str</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_string</span><span class="p">)}</span>
-</span><span data-line="29">
-</span><span data-line="30">
-</span><span data-line="31"><span class="k">def</span><span class="w"> </span><span class="nf">test_field_provider</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="32">    <span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
-</span><span data-line="33">    <span class="k">assert</span> <span class="s2">&quot;@&quot;</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span>
-</span><span data-line="34">    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">nickname</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">5</span>
-</span><span data-line="35">    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">bio</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
+</span><span data-line="28"><span class="k">def</span><span class="w"> </span><span class="nf">test_field_provider</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="29">    <span class="n">person</span> <span class="o">=</span> <span class="n">PersonFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span data-line="30">    <span class="k">assert</span> <span class="s2">&quot;@&quot;</span> <span class="ow">in</span> <span class="n">person</span><span class="o">.</span><span class="n">email</span>
+</span><span data-line="31">    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">nickname</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">5</span>
+</span><span data-line="32">    <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">person</span><span class="o">.</span><span class="n">bio</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span>
 </span></pre></div>
 </div>
 </div>
 <p>Other providers are ignored for literals, enums, fields with constraints, and types with arguments such as <code class="docutils literal notranslate"><span class="pre">Box[int]</span></code> if
-the provider is for <code class="docutils literal notranslate"><span class="pre">Box</span></code>. A <code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code> is used for all of them, so it has to respect the constraints itself. The example
-does so with <code class="docutils literal notranslate"><span class="pre">get_constrained_field_value</span></code>.</p>
+the provider is for <code class="docutils literal notranslate"><span class="pre">Box</span></code>. A <code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code> is used for all of them, so it has to respect the constraints itself.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">info.create_default()</span></code> for the value that the field would have without any <code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code>. It respects the constraints. Call
+<code class="docutils literal notranslate"><span class="pre">info.create_value()</span></code> to create a nested value, e.g. from <code class="docutils literal notranslate"><span class="pre">info.field_meta.children</span></code> for the item of a <code class="docutils literal notranslate"><span class="pre">Box[int]</span></code>. The items of a
+collection have the name of the field, so a provider that checks for <code class="docutils literal notranslate"><span class="pre">tags</span></code> is also used for each item of <code class="docutils literal notranslate"><span class="pre">tags:</span> <span class="pre">list[str]</span></code>.</p>
+<p>The name of the field and its model are enough to create IDs with a prefix.</p>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">IDs with a prefix</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldProvider</span><span class="p">,</span> <span class="n">ProviderInfo</span>
+</span><span data-line="5"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
+</span><span data-line="6">
+</span><span data-line="7">
+</span><span data-line="8"><span class="nd">@dataclass</span>
+</span><span data-line="9"><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+</span><span data-line="10">    <span class="nb">id</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="11">    <span class="n">team_id</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="12">
+</span><span data-line="13">
+</span><span data-line="14"><span class="k">def</span><span class="w"> </span><span class="nf">provide_id</span><span class="p">(</span><span class="n">info</span><span class="p">:</span> <span class="n">ProviderInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span data-line="15">    <span class="k">if</span> <span class="ow">not</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">):</span>
+</span><span data-line="16">        <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">create_default</span><span class="p">()</span>
+</span><span data-line="17">    <span class="n">prefix</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">removesuffix</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span> <span class="ow">or</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">info</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">_&quot;</span>
+</span><span data-line="18">    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">prefix</span><span class="si">}{</span><span class="n">info</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="mi">10_000</span><span class="p">)</span><span class="si">:</span><span class="s2">04</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span data-line="19">
+</span><span data-line="20">
+</span><span data-line="21"><span class="k">class</span><span class="w"> </span><span class="nc">UserFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">User</span><span class="p">]):</span>
+</span><span data-line="22">    <span class="nd">@classmethod</span>
+</span><span data-line="23">    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider_map</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span data-line="24">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="nb">str</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_id</span><span class="p">)}</span>
+</span><span data-line="25">
+</span><span data-line="26">
+</span><span data-line="27"><span class="k">def</span><span class="w"> </span><span class="nf">test_prefixed_ids</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="28">    <span class="n">user</span> <span class="o">=</span> <span class="n">UserFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span data-line="29">    <span class="k">assert</span> <span class="n">user</span><span class="o">.</span><span class="n">id</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;user_&quot;</span><span class="p">)</span>
+</span><span data-line="30">    <span class="k">assert</span> <span class="n">user</span><span class="o">.</span><span class="n">team_id</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">&quot;team_&quot;</span><span class="p">)</span>
+</span></pre></div>
+</div>
+</div>
+<p>A provider for an enum can leave out members. This also applies inside other types.</p>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">Some members of an enum</span><a class="headerlink" href="#id5" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+</span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+</span><span data-line="4">
+</span><span data-line="5"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldProvider</span><span class="p">,</span> <span class="n">ProviderInfo</span>
+</span><span data-line="6"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
+</span><span data-line="7">
+</span><span data-line="8">
+</span><span data-line="9"><span class="k">class</span><span class="w"> </span><span class="nc">Status</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+</span><span data-line="10">    <span class="n">ACTIVE</span> <span class="o">=</span> <span class="s2">&quot;active&quot;</span>
+</span><span data-line="11">    <span class="n">INVITED</span> <span class="o">=</span> <span class="s2">&quot;invited&quot;</span>
+</span><span data-line="12">    <span class="n">DELETED</span> <span class="o">=</span> <span class="s2">&quot;deleted&quot;</span>
+</span><span data-line="13">
+</span><span data-line="14">
+</span><span data-line="15"><span class="nd">@dataclass</span>
+</span><span data-line="16"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span>
+</span><span data-line="17">    <span class="n">status</span><span class="p">:</span> <span class="n">Status</span>
+</span><span data-line="18">    <span class="n">history</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Status</span><span class="p">]</span>
+</span><span data-line="19">
+</span><span data-line="20">
+</span><span data-line="21"><span class="k">def</span><span class="w"> </span><span class="nf">provide_status</span><span class="p">(</span><span class="n">info</span><span class="p">:</span> <span class="n">ProviderInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Status</span><span class="p">:</span>
+</span><span data-line="22">    <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="n">Status</span><span class="o">.</span><span class="n">ACTIVE</span><span class="p">,</span> <span class="n">Status</span><span class="o">.</span><span class="n">INVITED</span><span class="p">])</span>
+</span><span data-line="23">
+</span><span data-line="24">
+</span><span data-line="25"><span class="k">class</span><span class="w"> </span><span class="nc">AccountFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">Account</span><span class="p">]):</span>
+</span><span data-line="26">    <span class="nd">@classmethod</span>
+</span><span data-line="27">    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider_map</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span data-line="28">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="n">Status</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_status</span><span class="p">)}</span>
+</span><span data-line="29">
+</span><span data-line="30">
+</span><span data-line="31"><span class="k">def</span><span class="w"> </span><span class="nf">test_some_members_of_an_enum</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="32">    <span class="k">for</span> <span class="n">account</span> <span class="ow">in</span> <span class="n">AccountFactory</span><span class="o">.</span><span class="n">batch</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+</span><span data-line="33">        <span class="k">assert</span> <span class="n">Status</span><span class="o">.</span><span class="n">DELETED</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">{</span><span class="n">account</span><span class="o">.</span><span class="n">status</span><span class="p">,</span> <span class="o">*</span><span class="n">account</span><span class="o">.</span><span class="n">history</span><span class="p">}</span>
+</span></pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">info.field_meta.constraints</span></code> can be used to adapt a value to the field.</p>
+<div class="literal-block-wrapper docutils container" id="id6">
+<div class="code-block-caption"><span class="caption-text">A name that fits the constraints</span><a class="headerlink" href="#id6" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span><span class="p">,</span> <span class="n">Any</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="kn">from</span><span class="w"> </span><span class="nn">annotated_types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MaxLen</span>
+</span><span data-line="5">
+</span><span data-line="6"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldProvider</span><span class="p">,</span> <span class="n">ProviderInfo</span>
+</span><span data-line="7"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
+</span><span data-line="8">
+</span><span data-line="9">
+</span><span data-line="10"><span class="nd">@dataclass</span>
+</span><span data-line="11"><span class="k">class</span><span class="w"> </span><span class="nc">Contact</span><span class="p">:</span>
+</span><span data-line="12">    <span class="n">name</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">MaxLen</span><span class="p">(</span><span class="mi">10</span><span class="p">)]</span>
+</span><span data-line="13">    <span class="n">company</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="14">
+</span><span data-line="15">
+</span><span data-line="16"><span class="k">def</span><span class="w"> </span><span class="nf">provide_name</span><span class="p">(</span><span class="n">info</span><span class="p">:</span> <span class="n">ProviderInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="17">    <span class="n">constraints</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">constraints</span> <span class="ow">or</span> <span class="p">{}</span>
+</span><span data-line="18">    <span class="k">return</span> <span class="n">info</span><span class="o">.</span><span class="n">faker</span><span class="o">.</span><span class="n">name</span><span class="p">()[:</span> <span class="n">constraints</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;max_length&quot;</span><span class="p">)]</span>
+</span><span data-line="19">
+</span><span data-line="20">
+</span><span data-line="21"><span class="k">class</span><span class="w"> </span><span class="nc">ContactFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">Contact</span><span class="p">]):</span>
+</span><span data-line="22">    <span class="nd">@classmethod</span>
+</span><span data-line="23">    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider_map</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span data-line="24">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="nb">str</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_name</span><span class="p">)}</span>
+</span><span data-line="25">
+</span><span data-line="26">
+</span><span data-line="27"><span class="k">def</span><span class="w"> </span><span class="nf">test_value_that_fits_constraints</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="28">    <span class="k">for</span> <span class="n">contact</span> <span class="ow">in</span> <span class="n">ContactFactory</span><span class="o">.</span><span class="n">batch</span><span class="p">(</span><span class="mi">20</span><span class="p">):</span>
+</span><span data-line="29">        <span class="k">assert</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">contact</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">10</span>
+</span></pre></div>
+</div>
+</div>
+<p>One provider for a generic type creates its items for any type argument.</p>
+<div class="literal-block-wrapper docutils container" id="id7">
+<div class="code-block-caption"><span class="caption-text">A provider for a generic type</span><a class="headerlink" href="#id7" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+</span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span>
+</span><span data-line="3">
+</span><span data-line="4"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory</span><span class="w"> </span><span class="kn">import</span> <span class="n">FieldProvider</span><span class="p">,</span> <span class="n">ProviderInfo</span>
+</span><span data-line="5"><span class="kn">from</span><span class="w"> </span><span class="nn">polyfactory.factories</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataclassFactory</span>
+</span><span data-line="6">
+</span><span data-line="7"><span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">&quot;T&quot;</span><span class="p">)</span>
+</span><span data-line="8">
+</span><span data-line="9">
+</span><span data-line="10"><span class="k">class</span><span class="w"> </span><span class="nc">Page</span><span class="p">(</span><span class="n">Generic</span><span class="p">[</span><span class="n">T</span><span class="p">]):</span>
+</span><span data-line="11">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">total</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="12">        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
+</span><span data-line="13">        <span class="bp">self</span><span class="o">.</span><span class="n">total</span> <span class="o">=</span> <span class="n">total</span>
+</span><span data-line="14">
+</span><span data-line="15">
+</span><span data-line="16"><span class="nd">@dataclass</span>
+</span><span data-line="17"><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+</span><span data-line="18">    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+</span><span data-line="19">
+</span><span data-line="20">
+</span><span data-line="21"><span class="nd">@dataclass</span>
+</span><span data-line="22"><span class="k">class</span><span class="w"> </span><span class="nc">Response</span><span class="p">:</span>
+</span><span data-line="23">    <span class="n">users</span><span class="p">:</span> <span class="n">Page</span><span class="p">[</span><span class="n">User</span><span class="p">]</span>
+</span><span data-line="24">    <span class="n">scores</span><span class="p">:</span> <span class="n">Page</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>
+</span><span data-line="25">
+</span><span data-line="26">
+</span><span data-line="27"><span class="k">def</span><span class="w"> </span><span class="nf">provide_page</span><span class="p">(</span><span class="n">info</span><span class="p">:</span> <span class="n">ProviderInfo</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Page</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>
+</span><span data-line="28">    <span class="c1"># the type arguments are the children of the field, e.g. ``User`` for ``Page[User]``</span>
+</span><span data-line="29">    <span class="n">children</span> <span class="o">=</span> <span class="n">info</span><span class="o">.</span><span class="n">field_meta</span><span class="o">.</span><span class="n">children</span> <span class="ow">or</span> <span class="p">[]</span>
+</span><span data-line="30">    <span class="n">items</span> <span class="o">=</span> <span class="p">[</span><span class="n">info</span><span class="o">.</span><span class="n">create_value</span><span class="p">(</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+</span><span data-line="31">    <span class="k">return</span> <span class="n">Page</span><span class="p">(</span><span class="n">items</span><span class="o">=</span><span class="n">items</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">items</span><span class="p">))</span>
+</span><span data-line="32">
+</span><span data-line="33">
+</span><span data-line="34"><span class="k">class</span><span class="w"> </span><span class="nc">ResponseFactory</span><span class="p">(</span><span class="n">DataclassFactory</span><span class="p">[</span><span class="n">Response</span><span class="p">]):</span>
+</span><span data-line="35">    <span class="nd">@classmethod</span>
+</span><span data-line="36">    <span class="k">def</span><span class="w"> </span><span class="nf">get_provider_map</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+</span><span data-line="37">        <span class="k">return</span> <span class="p">{</span><span class="o">**</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_provider_map</span><span class="p">(),</span> <span class="n">Page</span><span class="p">:</span> <span class="n">FieldProvider</span><span class="p">(</span><span class="n">provide_page</span><span class="p">)}</span>
+</span><span data-line="38">
+</span><span data-line="39">
+</span><span data-line="40"><span class="k">def</span><span class="w"> </span><span class="nf">test_generic_type</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="41">    <span class="n">response</span> <span class="o">=</span> <span class="n">ResponseFactory</span><span class="o">.</span><span class="n">build</span><span class="p">()</span>
+</span><span data-line="42">    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">User</span><span class="p">)</span> <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">users</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+</span><span data-line="43">    <span class="k">assert</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">score</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">response</span><span class="o">.</span><span class="n">scores</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
+</span><span data-line="44">    <span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">users</span><span class="o">.</span><span class="n">total</span> <span class="o">==</span> <span class="mi">3</span>
+</span></pre></div>
+</div>
+</div>
 </section>
 <section id="creating-custom-base-factories">
 <h2>Creating Custom Base Factories<a class="headerlink" href="#creating-custom-base-factories" title="Link to this heading">¶</a></h2>
 <p>The above works great when you need to do this in a localised fashion, but if you need to use some custom types in many
 places it will lead to unnecessary duplication. The solution for this is to create a custom base factory, in this case
 for handling dataclasses:</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">Creating a custom dataclass factory with extended provider map</span><a class="headerlink" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id8">
+<div class="code-block-caption"><span class="caption-text">Creating a custom dataclass factory with extended provider map</span><a class="headerlink" href="#id8" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 </span><span data-line="2"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span>
 </span><span data-line="3"><span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">UUID</span>

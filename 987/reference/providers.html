@@ -188,23 +188,24 @@ data-aria-dark="Switch to auto color mode">
       <i class="i-lucide close"></i>
     </button>
     <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#polyfactory.providers.FieldProvider"><code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code></a><ul>
+<li><a class="reference internal" href="#polyfactory.providers.FieldProvider.__init__"><code class="docutils literal notranslate">__init__()</span></code></a></li>
+<li><a class="reference internal" href="#polyfactory.providers.FieldProvider.__call__"><code class="docutils literal notranslate">__call__()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo"><code class="docutils literal notranslate"><span class="pre">ProviderInfo</span></code></a><ul>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.field_meta"><code class="docutils literal notranslate">field_meta</span></code></a></li>
-<li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.factory"><code class="docutils literal notranslate">factory</span></code></a></li>
-<li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.build_context"><code class="docutils literal notranslate">build_context</span></code></a></li>
+<li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.model"><code class="docutils literal notranslate">model</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.random"><code class="docutils literal notranslate">random</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.faker"><code class="docutils literal notranslate">faker</span></code></a></li>
+<li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.create_default"><code class="docutils literal notranslate">create_default()</span></code></a></li>
+<li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.create_value"><code class="docutils literal notranslate">create_value()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__delattr__"><code class="docutils literal notranslate">__delattr__()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__eq__"><code class="docutils literal notranslate">__eq__()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__hash__"><code class="docutils literal notranslate">__hash__()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__init__"><code class="docutils literal notranslate">__init__()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__repr__"><code class="docutils literal notranslate">__repr__()</span></code></a></li>
 <li><a class="reference internal" href="#polyfactory.providers.ProviderInfo.__setattr__"><code class="docutils literal notranslate">__setattr__()</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#polyfactory.providers.FieldProvider"><code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code></a><ul>
-<li><a class="reference internal" href="#polyfactory.providers.FieldProvider.__init__"><code class="docutils literal notranslate">__init__()</span></code></a></li>
-<li><a class="reference internal" href="#polyfactory.providers.FieldProvider.__call__"><code class="docutils literal notranslate">__call__()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -267,6 +268,33 @@ data-aria-dark="Switch to auto color mode">
           <section id="module-polyfactory.providers">
 <span id="providers"></span><h1>providers<a class="headerlink" href="#module-polyfactory.providers" title="Link to this heading">¶</a></h1>
 <dl class="py class">
+<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">polyfactory.providers.</span></span><span class="sig-name descname"><span class="pre">FieldProvider</span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A provider that is given the field to create a value for.</p>
+<p>Unlike any other provider, it is also used for fields with constraints, literals, enums and types with arguments,
+such as <code class="docutils literal notranslate"><span class="pre">Box[int]</span></code> for a provider of <code class="docutils literal notranslate"><span class="pre">Box</span></code>. It has to respect the constraints itself, or use
+<a class="reference internal" href="#polyfactory.providers.ProviderInfo.create_default" title="polyfactory.providers.ProviderInfo.create_default"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ProviderInfo.create_default()</span></code></a>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#polyfactory.providers.ProviderInfo" title="polyfactory.providers.ProviderInfo"><span class="pre">ProviderInfo</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider.__init__" title="Link to this definition">¶</a></dt>
+<dd><p>Wrap a function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="target" id="polyfactory.providers.FieldProvider.params.fn"></span><strong>fn</strong><a class="paramlink headerlink reference internal" href="#polyfactory.providers.FieldProvider.params.fn">¶</a> – A function that takes a <a class="reference internal" href="#polyfactory.providers.ProviderInfo" title="polyfactory.providers.ProviderInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProviderInfo</span></code></a> and returns a value.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider.__call__" title="Link to this definition">¶</a></dt>
+<dd><p>Raise an error, as there is no field. This allows it in a provider map, whose providers take no arguments.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">polyfactory.providers.</span></span><span class="sig-name descname"><span class="pre">ProviderInfo</span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#ProviderInfo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.ProviderInfo" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
@@ -277,16 +305,10 @@ data-aria-dark="Switch to auto color mode">
 <dd><p>The field, with its name, type and constraints.</p>
 </dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.factory">
-<span class="sig-name descname"><span class="pre">factory</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BaseFactory" title="polyfactory.factories.base.BaseFactory"><span class="pre">BaseFactory</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#polyfactory.providers.ProviderInfo.factory" title="Link to this definition">¶</a></dt>
-<dd><p>The factory that is being built. Its model is <code class="docutils literal notranslate"><span class="pre">factory.__model__</span></code>.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.build_context">
-<span class="sig-name descname"><span class="pre">build_context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BuildContext" title="polyfactory.factories.base.BuildContext"><span class="pre">BuildContext</span></a></em><a class="headerlink" href="#polyfactory.providers.ProviderInfo.build_context" title="Link to this definition">¶</a></dt>
-<dd><p>Pass this on when creating other values with the factory. Don’t read or change it.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.model">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">model</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#polyfactory.providers.ProviderInfo.model" title="Link to this definition">¶</a></dt>
+<dd><p>The model that the field belongs to.</p>
 </dd></dl>
 
 <dl class="py property">
@@ -299,6 +321,23 @@ data-aria-dark="Switch to auto color mode">
 <dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.faker">
 <em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">faker</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Faker</span></em><a class="headerlink" href="#polyfactory.providers.ProviderInfo.faker" title="Link to this definition">¶</a></dt>
 <dd><p>The factory’s faker instance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.create_default">
+<span class="sig-name descname"><span class="pre">create_default</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#ProviderInfo.create_default"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.ProviderInfo.create_default" title="Link to this definition">¶</a></dt>
+<dd><p>Create the value that the field would have without any <code class="docutils literal notranslate"><span class="pre">FieldProvider</span></code>, which respects its constraints.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.create_value">
+<span class="sig-name descname"><span class="pre">create_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="field_meta.html#polyfactory.field_meta.FieldMeta" title="polyfactory.field_meta.FieldMeta"><span class="pre">FieldMeta</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Any</span></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#ProviderInfo.create_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.ProviderInfo.create_value" title="Link to this definition">¶</a></dt>
+<dd><p>Create a value for another field meta, such as one of <code class="docutils literal notranslate"><span class="pre">field_meta.children</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="target" id="polyfactory.providers.ProviderInfo.create_value.params.field_meta"></span><strong>field_meta</strong><a class="paramlink headerlink reference internal" href="#polyfactory.providers.ProviderInfo.create_value.params.field_meta">¶</a> – What to create a value for. Its own provider is used, if it has one.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -321,7 +360,7 @@ data-aria-dark="Switch to auto color mode">
 
 <dl class="py method">
 <dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="field_meta.html#polyfactory.field_meta.FieldMeta" title="polyfactory.field_meta.FieldMeta"><span class="pre">FieldMeta</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BaseFactory" title="polyfactory.factories.base.BaseFactory"><span class="pre">BaseFactory</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">build_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BuildContext" title="polyfactory.factories.base.BuildContext"><span class="pre">BuildContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#polyfactory.providers.ProviderInfo.__init__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">field_meta</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="field_meta.html#polyfactory.field_meta.FieldMeta" title="polyfactory.field_meta.FieldMeta"><span class="pre">FieldMeta</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BaseFactory" title="polyfactory.factories.base.BaseFactory"><span class="pre">BaseFactory</span></a><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_build_context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="factories/base.html#polyfactory.factories.base.BuildContext" title="polyfactory.factories.base.BuildContext"><span class="pre">BuildContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#polyfactory.providers.ProviderInfo.__init__" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -334,32 +373,6 @@ data-aria-dark="Switch to auto color mode">
 <dt class="sig sig-object py" id="polyfactory.providers.ProviderInfo.__setattr__">
 <span class="sig-name descname"><span class="pre">__setattr__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#polyfactory.providers.ProviderInfo.__setattr__" title="Link to this definition">¶</a></dt>
 <dd><p>Implement setattr(self, name, value).</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider">
-<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">polyfactory.providers.</span></span><span class="sig-name descname"><span class="pre">FieldProvider</span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
-<p>A provider that is given the field to create a value for.</p>
-<p>Unlike any other provider, it is also used for fields with constraints, literals, enums and types with arguments,
-such as <code class="docutils literal notranslate"><span class="pre">Box[int]</span></code> for a provider of <code class="docutils literal notranslate"><span class="pre">Box</span></code>. It has to respect the constraints itself.</p>
-<dl class="py method">
-<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#polyfactory.providers.ProviderInfo" title="polyfactory.providers.ProviderInfo"><span class="pre">ProviderInfo</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider.__init__" title="Link to this definition">¶</a></dt>
-<dd><p>Wrap a function.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="target" id="polyfactory.providers.FieldProvider.params.fn"></span><strong>fn</strong><a class="paramlink headerlink reference internal" href="#polyfactory.providers.FieldProvider.params.fn">¶</a> – A function that takes a <a class="reference internal" href="#polyfactory.providers.ProviderInfo" title="polyfactory.providers.ProviderInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">ProviderInfo</span></code></a> and returns a value.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="polyfactory.providers.FieldProvider.__call__">
-<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></span><a class="reference internal" href="../_modules/polyfactory/providers.html#FieldProvider.__call__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#polyfactory.providers.FieldProvider.__call__" title="Link to this definition">¶</a></dt>
-<dd><p>Raise an error, as there is no field. This allows it in a provider map, whose providers take no arguments.</p>
 </dd></dl>
 
 </dd></dl>
