@@ -699,68 +699,76 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="417">            <span class="n">value</span> <span class="o">=</span> <span class="n">le</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_FLOOR</span><span class="p">)</span>
 </span><span data-line="418">        <span class="k">if</span> <span class="n">lt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="n">lt</span><span class="p">:</span>
 </span><span data-line="419">            <span class="n">value</span> <span class="o">=</span> <span class="n">lt</span><span class="o">.</span><span class="n">quantize</span><span class="p">(</span><span class="n">step</span><span class="p">,</span> <span class="n">rounding</span><span class="o">=</span><span class="n">ROUND_CEILING</span><span class="p">)</span> <span class="o">-</span> <span class="n">step</span>
-</span><span data-line="420">    <span class="k">return</span> <span class="n">value</span>
-</span><span data-line="421">
-</span><span data-line="422">
+</span><span data-line="420">        <span class="k">if</span> <span class="p">(</span>
+</span><span data-line="421">            <span class="p">(</span><span class="n">ge</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="n">ge</span><span class="p">)</span>
+</span><span data-line="422">            <span class="ow">or</span> <span class="p">(</span><span class="n">gt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&lt;=</span> <span class="n">gt</span><span class="p">)</span>
+</span><span data-line="423">            <span class="ow">or</span> <span class="p">(</span><span class="n">le</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="n">le</span><span class="p">)</span>
+</span><span data-line="424">            <span class="ow">or</span> <span class="p">(</span><span class="n">lt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="n">lt</span><span class="p">)</span>
+</span><span data-line="425">        <span class="p">):</span>
+</span><span data-line="426">            <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;no decimal with step </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> fits the bounds gt=</span><span class="si">{</span><span class="n">gt</span><span class="si">}</span><span class="s2">, ge=</span><span class="si">{</span><span class="n">ge</span><span class="si">}</span><span class="s2">, lt=</span><span class="si">{</span><span class="n">lt</span><span class="si">}</span><span class="s2">, le=</span><span class="si">{</span><span class="n">le</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span data-line="427">            <span class="k">raise</span> <span class="n">ParameterException</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
+</span><span data-line="428">    <span class="k">return</span> <span class="n">value</span>
+</span><span data-line="429">
+</span><span data-line="430">
 <div class="viewcode-block" id="handle_constrained_decimal">
 <a class="viewcode-back" href="../../../reference/value_generators/constrained_numbers.html#polyfactory.value_generators.constrained_numbers.handle_constrained_decimal">[docs]</a>
-</span><span data-line="423"><span class="k">def</span><span class="w"> </span><span class="nf">handle_constrained_decimal</span><span class="p">(</span>
-</span><span data-line="424">    <span class="n">random</span><span class="p">:</span> <span class="n">Random</span><span class="p">,</span>
-</span><span data-line="425">    <span class="n">multiple_of</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="426">    <span class="n">decimal_places</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="427">    <span class="n">max_digits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="428">    <span class="n">gt</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="429">    <span class="n">ge</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="430">    <span class="n">lt</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="431">    <span class="n">le</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="432"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Decimal</span><span class="p">:</span>
-</span><span data-line="433"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle a constrained decimal.</span>
-</span><span data-line="434">
-</span><span data-line="435"><span class="sd">    :param random: An instance of Random.</span>
-</span><span data-line="436"><span class="sd">    :param multiple_of: Multiple of value.</span>
-</span><span data-line="437"><span class="sd">    :param decimal_places: Number of decimal places.</span>
-</span><span data-line="438"><span class="sd">    :param max_digits: Maximal number of digits.</span>
-</span><span data-line="439"><span class="sd">    :param lt: Less than value.</span>
-</span><span data-line="440"><span class="sd">    :param le: Less than or equal value.</span>
-</span><span data-line="441"><span class="sd">    :param gt: Greater than value.</span>
-</span><span data-line="442"><span class="sd">    :param ge: Greater than or equal value.</span>
-</span><span data-line="443">
-</span><span data-line="444"><span class="sd">    :returns: A decimal.</span>
-</span><span data-line="445">
-</span><span data-line="446"><span class="sd">    &quot;&quot;&quot;</span>
-</span><span data-line="447">    <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span> <span class="o">=</span> <span class="n">get_constrained_number_range</span><span class="p">(</span>
-</span><span data-line="448">        <span class="n">gt</span><span class="o">=</span><span class="n">gt</span><span class="p">,</span>
-</span><span data-line="449">        <span class="n">ge</span><span class="o">=</span><span class="n">ge</span><span class="p">,</span>
-</span><span data-line="450">        <span class="n">lt</span><span class="o">=</span><span class="n">lt</span><span class="p">,</span>
-</span><span data-line="451">        <span class="n">le</span><span class="o">=</span><span class="n">le</span><span class="p">,</span>
-</span><span data-line="452">        <span class="n">multiple_of</span><span class="o">=</span><span class="n">multiple_of</span><span class="p">,</span>
-</span><span data-line="453">        <span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span>
-</span><span data-line="454">        <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">,</span>
-</span><span data-line="455">        <span class="n">t_type</span><span class="o">=</span><span class="n">Decimal</span><span class="p">,</span>
-</span><span data-line="456">        <span class="n">random</span><span class="o">=</span><span class="n">random</span><span class="p">,</span>
-</span><span data-line="457">    <span class="p">)</span>
-</span><span data-line="458">
-</span><span data-line="459">    <span class="k">if</span> <span class="n">max_digits</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="460">        <span class="n">validate_max_digits</span><span class="p">(</span><span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span> <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">)</span>
-</span><span data-line="461">
-</span><span data-line="462">    <span class="n">generated_decimal</span> <span class="o">=</span> <span class="n">generate_constrained_number</span><span class="p">(</span>
-</span><span data-line="463">        <span class="n">random</span><span class="o">=</span><span class="n">random</span><span class="p">,</span>
-</span><span data-line="464">        <span class="n">minimum</span><span class="o">=</span><span class="n">minimum</span><span class="p">,</span>
-</span><span data-line="465">        <span class="n">maximum</span><span class="o">=</span><span class="n">maximum</span><span class="p">,</span>
-</span><span data-line="466">        <span class="n">multiple_of</span><span class="o">=</span><span class="n">multiple_of</span><span class="p">,</span>
-</span><span data-line="467">        <span class="n">method</span><span class="o">=</span><span class="n">create_random_decimal</span><span class="p">,</span>
-</span><span data-line="468">    <span class="p">)</span>
+</span><span data-line="431"><span class="k">def</span><span class="w"> </span><span class="nf">handle_constrained_decimal</span><span class="p">(</span>
+</span><span data-line="432">    <span class="n">random</span><span class="p">:</span> <span class="n">Random</span><span class="p">,</span>
+</span><span data-line="433">    <span class="n">multiple_of</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="434">    <span class="n">decimal_places</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="435">    <span class="n">max_digits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="436">    <span class="n">gt</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="437">    <span class="n">ge</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="438">    <span class="n">lt</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="439">    <span class="n">le</span><span class="p">:</span> <span class="n">Decimal</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="440"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Decimal</span><span class="p">:</span>
+</span><span data-line="441"><span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle a constrained decimal.</span>
+</span><span data-line="442">
+</span><span data-line="443"><span class="sd">    :param random: An instance of Random.</span>
+</span><span data-line="444"><span class="sd">    :param multiple_of: Multiple of value.</span>
+</span><span data-line="445"><span class="sd">    :param decimal_places: Number of decimal places.</span>
+</span><span data-line="446"><span class="sd">    :param max_digits: Maximal number of digits.</span>
+</span><span data-line="447"><span class="sd">    :param lt: Less than value.</span>
+</span><span data-line="448"><span class="sd">    :param le: Less than or equal value.</span>
+</span><span data-line="449"><span class="sd">    :param gt: Greater than value.</span>
+</span><span data-line="450"><span class="sd">    :param ge: Greater than or equal value.</span>
+</span><span data-line="451">
+</span><span data-line="452"><span class="sd">    :returns: A decimal.</span>
+</span><span data-line="453">
+</span><span data-line="454"><span class="sd">    &quot;&quot;&quot;</span>
+</span><span data-line="455">    <span class="n">minimum</span><span class="p">,</span> <span class="n">maximum</span> <span class="o">=</span> <span class="n">get_constrained_number_range</span><span class="p">(</span>
+</span><span data-line="456">        <span class="n">gt</span><span class="o">=</span><span class="n">gt</span><span class="p">,</span>
+</span><span data-line="457">        <span class="n">ge</span><span class="o">=</span><span class="n">ge</span><span class="p">,</span>
+</span><span data-line="458">        <span class="n">lt</span><span class="o">=</span><span class="n">lt</span><span class="p">,</span>
+</span><span data-line="459">        <span class="n">le</span><span class="o">=</span><span class="n">le</span><span class="p">,</span>
+</span><span data-line="460">        <span class="n">multiple_of</span><span class="o">=</span><span class="n">multiple_of</span><span class="p">,</span>
+</span><span data-line="461">        <span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span>
+</span><span data-line="462">        <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">,</span>
+</span><span data-line="463">        <span class="n">t_type</span><span class="o">=</span><span class="n">Decimal</span><span class="p">,</span>
+</span><span data-line="464">        <span class="n">random</span><span class="o">=</span><span class="n">random</span><span class="p">,</span>
+</span><span data-line="465">    <span class="p">)</span>
+</span><span data-line="466">
+</span><span data-line="467">    <span class="k">if</span> <span class="n">max_digits</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="468">        <span class="n">validate_max_digits</span><span class="p">(</span><span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span> <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">)</span>
 </span><span data-line="469">
-</span><span data-line="470">    <span class="n">result</span> <span class="o">=</span> <span class="n">handle_decimal_length</span><span class="p">(</span>
-</span><span data-line="471">        <span class="n">generated_decimal</span><span class="o">=</span><span class="n">generated_decimal</span><span class="p">,</span>
-</span><span data-line="472">        <span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span>
-</span><span data-line="473">        <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">,</span>
-</span><span data-line="474">    <span class="p">)</span>
-</span><span data-line="475">
-</span><span data-line="476">    <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="n">generated_decimal</span><span class="p">:</span>
-</span><span data-line="477">        <span class="n">result</span> <span class="o">=</span> <span class="n">_clamp_rounded_decimal</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="n">gt</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="n">ge</span><span class="p">,</span> <span class="n">lt</span><span class="o">=</span><span class="n">lt</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="n">le</span><span class="p">)</span>
-</span><span data-line="478">
-</span><span data-line="479">    <span class="k">return</span> <span class="n">result</span></div>
+</span><span data-line="470">    <span class="n">generated_decimal</span> <span class="o">=</span> <span class="n">generate_constrained_number</span><span class="p">(</span>
+</span><span data-line="471">        <span class="n">random</span><span class="o">=</span><span class="n">random</span><span class="p">,</span>
+</span><span data-line="472">        <span class="n">minimum</span><span class="o">=</span><span class="n">minimum</span><span class="p">,</span>
+</span><span data-line="473">        <span class="n">maximum</span><span class="o">=</span><span class="n">maximum</span><span class="p">,</span>
+</span><span data-line="474">        <span class="n">multiple_of</span><span class="o">=</span><span class="n">multiple_of</span><span class="p">,</span>
+</span><span data-line="475">        <span class="n">method</span><span class="o">=</span><span class="n">create_random_decimal</span><span class="p">,</span>
+</span><span data-line="476">    <span class="p">)</span>
+</span><span data-line="477">
+</span><span data-line="478">    <span class="n">result</span> <span class="o">=</span> <span class="n">handle_decimal_length</span><span class="p">(</span>
+</span><span data-line="479">        <span class="n">generated_decimal</span><span class="o">=</span><span class="n">generated_decimal</span><span class="p">,</span>
+</span><span data-line="480">        <span class="n">max_digits</span><span class="o">=</span><span class="n">max_digits</span><span class="p">,</span>
+</span><span data-line="481">        <span class="n">decimal_places</span><span class="o">=</span><span class="n">decimal_places</span><span class="p">,</span>
+</span><span data-line="482">    <span class="p">)</span>
+</span><span data-line="483">
+</span><span data-line="484">    <span class="k">if</span> <span class="n">result</span> <span class="o">!=</span> <span class="n">generated_decimal</span><span class="p">:</span>
+</span><span data-line="485">        <span class="n">result</span> <span class="o">=</span> <span class="n">_clamp_rounded_decimal</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">gt</span><span class="o">=</span><span class="n">gt</span><span class="p">,</span> <span class="n">ge</span><span class="o">=</span><span class="n">ge</span><span class="p">,</span> <span class="n">lt</span><span class="o">=</span><span class="n">lt</span><span class="p">,</span> <span class="n">le</span><span class="o">=</span><span class="n">le</span><span class="p">)</span>
+</span><span data-line="486">
+</span><span data-line="487">    <span class="k">return</span> <span class="n">result</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -795,7 +803,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../../_static/documentation_options.js?v=47b26e07"></script>
+      <script src="../../../_static/documentation_options.js?v=eef21a61"></script>
       <script src="../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
